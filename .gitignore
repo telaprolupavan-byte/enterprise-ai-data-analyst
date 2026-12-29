@@ -11,4 +11,4 @@ __pycache__/
 .DS_Store
 evaluation/results.json
 evaluation/*_v*.json
-walmart_db/
+walmart_db/.run/

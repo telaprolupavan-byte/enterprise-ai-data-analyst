@@ -4,4 +4,11 @@
 .venv/
 __pycache__/
 *.pyc
+*.db
+*.csv
+*.zip
+*.bak
 .DS_Store
+evaluation/results.json
+evaluation/*_v*.json
+walmart_db/

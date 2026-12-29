@@ -1,0 +1,37 @@
+[
+    {
+        "id": "TC001",
+        "question": "Which five stores have the highest total historical sales? Return store_id and total_sales.",
+        "reference_sql": "SELECT store_id, SUM(weekly_sales) AS total_sales FROM retail.sales_enriched GROUP BY store_id ORDER BY total_sales DESC LIMIT 5",
+        "columns": ["store_id", "total_sales"],
+        "ordered": true
+    },
+    {
+        "id": "TC002",
+        "question": "How many distinct stores are in the dataset? Name the result store_count.",
+        "reference_sql": "SELECT COUNT(DISTINCT store_id) AS store_count FROM retail.sales_enriched",
+        "columns": ["store_count"],
+        "ordered": false
+    },
+    {
+        "id": "TC003",
+        "question": "What is the total historical sales revenue? Name the result total_sales.",
+        "reference_sql": "SELECT SUM(weekly_sales) AS total_sales FROM retail.sales_enriched",
+        "columns": ["total_sales"],
+        "ordered": false
+    },
+    {
+        "id": "TC004",
+        "question": "Compare total sales for stores 14 and 20 during 2011. Return store_id and total_sales.",
+        "reference_sql": "SELECT store_id, SUM(weekly_sales) AS total_sales FROM retail.sales_enriched WHERE store_id IN (14, 20) AND week_date >= DATE '2011-01-01' AND week_date < DATE '2012-01-01' GROUP BY store_id",
+        "columns": ["store_id", "total_sales"],
+        "ordered": false
+    },
+    {
+        "id": "TC005",
+        "question": "Compare total historical sales during holiday and non-holiday weeks. Return is_holiday and total_sales.",
+        "reference_sql": "SELECT is_holiday, SUM(weekly_sales) AS total_sales FROM retail.sales_enriched GROUP BY is_holiday",
+        "columns": ["is_holiday", "total_sales"],
+        "ordered": false
+    }
+]

@@ -19,3 +19,8 @@ All configuration is read from `.env` by `settings.py`; `.env` wins over anythin
 ## Troubleshooting
 `python check_config.py` tests each connection (env vars, Postgres, Groq, LangSmith) without printing secrets.
 Logs: `.run/api.log`, `.run/ui.log`.
+
+## LangSmith traces
+Traces use agent addressing (`LANGSMITH_AGENT_ID` + `LANGSMITH_AGENT_ENVIRONMENT`) on the AWS endpoint `https://aws.api.smith.langchain.com`.
+`settings.py` removes any `LANGSMITH_PROJECT`, because LangSmith skips tracing when both a project and an agent address are set.
+Find them in LangSmith (AWS region) under Agents -> enterprise-ai-data-analyst -> LOCAL. Inputs/outputs are hidden by `LANGSMITH_HIDE_INPUTS/OUTPUTS=true`.

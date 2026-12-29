@@ -35,7 +35,8 @@ tracing = os.getenv("LANGSMITH_TRACING", "").lower() == "true"
 report(tracing, "LANGSMITH_TRACING", "true" if tracing else "not 'true' (no traces will be sent)")
 report(bool(os.getenv("LANGSMITH_API_KEY")), "LANGSMITH_API_KEY")
 print(f"       LANGSMITH_ENDPOINT = {os.getenv('LANGSMITH_ENDPOINT')}")
-print(f"       LANGSMITH_PROJECT  = {os.getenv('LANGSMITH_PROJECT', '(default)')}")
+print(f"       agent address      = {os.getenv('LANGSMITH_AGENT_ID')} / {os.getenv('LANGSMITH_AGENT_ENVIRONMENT')}")
+report(not os.getenv("LANGSMITH_PROJECT"), "No LANGSMITH_PROJECT set", "(it would conflict with the agent address)")
 
 # PostgreSQL (read-only user, simple count)
 try:

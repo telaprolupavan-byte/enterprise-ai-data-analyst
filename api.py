@@ -1,6 +1,8 @@
 import os
 import secrets
 
+from dotenv import load_dotenv
+
 from fastapi import Depends
 from fastapi.security import APIKeyHeader
 
@@ -13,6 +15,10 @@ from langchain_core.messages import (
 )
 
 from graph_workflow import build_agent_graph
+
+# Load .env explicitly. override=False (default): variables already exported
+# in the shell win over .env, so a stale exported value beats the file.
+load_dotenv()
 
 
 app = FastAPI(
@@ -38,7 +44,7 @@ def verify_api_key(
 
         raise HTTPException(
             status_code=503,
-            detail="API security not configured."
+            detail="API security not configured: ANALYTICS_API_KEY is not set on the server."
         )
 
     if not api_key or not secrets.compare_digest(
@@ -81,13 +87,11 @@ def analyze(request: AnalysisRequest):
 
     password = os.getenv("WALMART_DB_PASSWORD")
 
-    password = os.getenv("WALMART_DB_PASSWORD")
-
     if not password:
 
         raise HTTPException(
             status_code=503,
-            detail="Database configuration unavailable."
+            detail="Database configuration unavailable: WALMART_DB_PASSWORD is not set on the server."
         )
 
     question = request.question.strip()

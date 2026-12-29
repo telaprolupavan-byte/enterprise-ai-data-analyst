@@ -1,3 +1,4 @@
+import settings  # noqa: F401  (must be first: loads .env before langchain/langsmith read tracing vars)
 import os
 import secrets
 
@@ -12,7 +13,6 @@ from langchain_core.messages import (
     SystemMessage
 )
 
-import settings  # noqa: F401  (loads .env first; must precede other project imports)
 from graph_workflow import build_agent_graph
 
 

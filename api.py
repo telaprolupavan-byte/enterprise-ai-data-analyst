@@ -16,9 +16,9 @@ from langchain_core.messages import (
 
 from graph_workflow import build_agent_graph
 
-# Load .env explicitly. override=False (default): variables already exported
-# in the shell win over .env, so a stale exported value beats the file.
-load_dotenv()
+# Load .env explicitly. override=True makes .env the single source of truth,
+# so a stale value exported in the shell cannot silently win (caused the 401).
+load_dotenv(override=True)
 
 
 app = FastAPI(

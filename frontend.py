@@ -2,9 +2,7 @@ import os
 import requests
 import streamlit as st
 
-from dotenv import load_dotenv
-
-load_dotenv(override=True)
+import settings  # noqa: F401  (loads .env, overriding stale shell values)
 
 
 API_URL = os.getenv(

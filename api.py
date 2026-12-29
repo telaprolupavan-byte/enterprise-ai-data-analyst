@@ -1,8 +1,6 @@
 import os
 import secrets
 
-from dotenv import load_dotenv
-
 from fastapi import Depends
 from fastapi.security import APIKeyHeader
 
@@ -14,11 +12,8 @@ from langchain_core.messages import (
     SystemMessage
 )
 
+import settings  # noqa: F401  (loads .env first; must precede other project imports)
 from graph_workflow import build_agent_graph
-
-# Load .env explicitly. override=True makes .env the single source of truth,
-# so a stale value exported in the shell cannot silently win (caused the 401).
-load_dotenv(override=True)
 
 
 app = FastAPI(

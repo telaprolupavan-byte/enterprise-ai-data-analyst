@@ -1,8 +1,6 @@
 import os
-from dotenv import load_dotenv
+import settings  # noqa: F401
 from langchain_groq import ChatGroq
-
-load_dotenv()
 
 llm = ChatGroq(
     model=os.environ["GROQ_MODEL"],

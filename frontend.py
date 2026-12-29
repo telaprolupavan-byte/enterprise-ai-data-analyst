@@ -2,6 +2,10 @@ import os
 import requests
 import streamlit as st
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 
 API_URL = os.getenv(
     "ANALYTICS_API_URL",
@@ -66,8 +70,13 @@ if submitted:
 
             else:
 
+                try:
+                    detail = response.json().get("detail", "")
+                except ValueError:
+                    detail = ""
+
                 st.error(
-                    f"API returned HTTP {response.status_code}."
+                    f"API returned HTTP {response.status_code}. {detail}"
                 )
 
         except requests.exceptions.RequestException:
